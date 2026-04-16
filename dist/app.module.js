@@ -7,8 +7,12 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
+const categoria_entity_1 = require("./categoria/entities/categoria.entity");
 const common_1 = require("@nestjs/common");
 const typeorm_module_1 = require("@nestjs/typeorm/dist/typeorm.module");
+const categoria_module_1 = require("./categoria/categoria.module");
+const app_controller_1 = require("./app.controller");
+const app_service_1 = require("./app.service");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -22,12 +26,13 @@ exports.AppModule = AppModule = __decorate([
                 username: 'root',
                 password: 'alunolab',
                 database: 'db_farmacia',
-                entities: [],
+                entities: [categoria_entity_1.Categoria],
                 synchronize: true,
             }),
+            categoria_module_1.CategoriaModule,
         ],
-        controllers: [],
-        providers: [],
+        controllers: [app_controller_1.AppController],
+        providers: [app_service_1.AppService],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map
